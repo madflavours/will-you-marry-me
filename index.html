@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A playful, heartfelt proposal flow for Kashyapi."
+    />
+    <title>For Kashyapi</title>
+    <style>
+      :root {
+        --ink: #3f2b30;
+        --muted: #765f65;
+        --rose: #bd5a75;
+        --rose-deep: #873d56;
+        --blush: #fff1f4;
+        --paper: #fffdf8;
+        --sage: #638070;
+        --sage-soft: #c7dccc;
+        --marigold: #d7a351;
+        --line: rgba(189, 90, 117, 0.2);
+        --shadow: 0 28px 80px rgba(80, 47, 56, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background:
+          linear-gradient(rgba(255, 253, 248, 0.76), rgba(255, 241, 244, 0.88)),
+          url("data:image/svg+xml,%3Csvg width='210' height='210' viewBox='0 0 210 210' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='210' height='210' fill='%23fffdf8'/%3E%3Cg opacity='0.58' fill='none' stroke='%23c56a80' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M33 150c31-24 42-60 30-108'/%3E%3Cpath d='M63 42c15 6 28 3 38-8-15-6-28-3-38 8z' fill='%23f4b8c7'/%3E%3Cpath d='M51 94c-14-8-27-7-39 5 14 9 27 7 39-5z' fill='%23c7dccc'/%3E%3Cpath d='M158 178c-15-42-7-76 22-104'/%3E%3Cpath d='M180 74c14 12 28 15 42 5-13-12-27-15-42-5z' fill='%23f4d394'/%3E%3Cpath d='M160 125c-17-2-29 5-36 20 17 2 29-5 36-20z' fill='%23f4b8c7'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: auto, 210px 210px;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        background:
+          linear-gradient(115deg, rgba(255, 255, 255, 0.55), transparent 42%),
+          linear-gradient(245deg, rgba(199, 220, 204, 0.34), transparent 38%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .shell {
+        position: relative;
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 28px;
+      }
+
+      .card {
+        position: relative;
+        width: min(820px, 100%);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+      }
+
+      .card::before {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 8px;
+        background: linear-gradient(90deg, var(--rose), var(--marigold), var(--sage-soft));
+        content: "";
+      }
+
+      .card.is-entering {
+        animation: rise 420ms ease both;
+      }
+
+      .content {
+        position: relative;
+        padding: clamp(34px, 6vw, 72px);
+      }
+
+      .content > :not(.ornament) {
+        position: relative;
+        z-index: 1;
+      }
+
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .progress {
+        color: var(--rose-deep);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 0.96rem;
+        font-style: italic;
+      }
+
+      .meter {
+        width: min(190px, 36vw);
+        height: 6px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(99, 128, 112, 0.16);
+      }
+
+      .meter span {
+        display: block;
+        width: calc(var(--progress, 0) * 100%);
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--rose), var(--marigold));
+        transition: width 320ms ease;
+      }
+
+      .kicker,
+      h1,
+      p {
+        margin: 0;
+      }
+
+      .kicker {
+        max-width: 58ch;
+        color: var(--rose-deep);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1rem, 2.5vw, 1.1rem);
+        font-style: italic;
+        line-height: 1.5;
+      }
+
+      h1 {
+        max-width: 11ch;
+        margin-top: 14px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.45rem, 7.5vw, 5.45rem);
+        font-weight: 550;
+        letter-spacing: 0;
+        line-height: 1.04;
+      }
+
+      .card[data-final="true"] h1 {
+        max-width: 12ch;
+        font-size: clamp(3rem, 9vw, 6.3rem);
+        font-weight: 700;
+        line-height: 1.14;
+      }
+
+      .prompt {
+        max-width: 58ch;
+        margin-top: 26px;
+        color: var(--muted);
+        font-size: clamp(1.08rem, 2.5vw, 1.32rem);
+        line-height: 1.62;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      button {
+        min-height: 52px;
+        max-width: 100%;
+        border: 0;
+        border-radius: 999px;
+        padding: 0 22px;
+        color: #fff;
+        font: inherit;
+        font-weight: 750;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          background 180ms ease;
+      }
+
+      button:focus-visible {
+        outline: 3px solid rgba(189, 90, 117, 0.35);
+        outline-offset: 4px;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+      }
+
+      .primary {
+        background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+        box-shadow: 0 14px 30px rgba(135, 61, 86, 0.24);
+      }
+
+      .secondary {
+        background: var(--sage);
+        box-shadow: 0 14px 30px rgba(99, 128, 112, 0.2);
+      }
+
+      .quiet {
+        color: var(--rose-deep);
+        background: var(--blush);
+        box-shadow: inset 0 0 0 1px rgba(189, 90, 117, 0.18);
+      }
+
+      .ornament {
+        position: absolute;
+        right: clamp(18px, 5vw, 58px);
+        bottom: clamp(18px, 5vw, 46px);
+        width: min(190px, 29vw);
+        aspect-ratio: 1;
+        opacity: 0.44;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .petal {
+        position: absolute;
+        inset: 28%;
+        border-radius: 56% 44% 56% 44%;
+        background: rgba(189, 90, 117, 0.24);
+        transform: rotate(calc(var(--turn) * 45deg)) translateY(-38%);
+        transform-origin: 50% 88%;
+      }
+
+      .petal:nth-child(even) {
+        background: rgba(215, 163, 81, 0.24);
+      }
+
+      .petal:nth-child(3n) {
+        background: rgba(99, 128, 112, 0.22);
+      }
+
+      .ring {
+        position: absolute;
+        inset: 38%;
+        border: 5px solid rgba(215, 163, 81, 0.58);
+        border-radius: 50%;
+      }
+
+      .signature {
+        margin-top: 24px;
+        color: var(--rose-deep);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.05rem;
+        font-style: italic;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.99);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @media (max-width: 620px) {
+        .shell {
+          padding: 16px;
+        }
+
+        .content {
+          padding: 34px 24px 118px;
+        }
+
+        .meta {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .meter {
+          width: 100%;
+        }
+
+        h1 {
+          max-width: 9.5ch;
+        }
+
+        .actions {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        button {
+          width: 100%;
+          padding: 12px 16px;
+        }
+
+        .ornament {
+          width: 128px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card" id="proposal-card" aria-live="polite" tabindex="-1">
+        <div class="content">
+          <div class="meta">
+            <p class="progress" id="progress"></p>
+            <div class="meter" aria-hidden="true">
+              <span id="meter-fill"></span>
+            </div>
+          </div>
+          <p class="kicker" id="kicker"></p>
+          <h1 id="title"></h1>
+          <p class="prompt" id="prompt"></p>
+          <div class="actions" id="actions"></div>
+          <p class="signature" id="signature" hidden></p>
+          <div class="ornament" aria-hidden="true">
+            <span class="petal" style="--turn: 0"></span>
+            <span class="petal" style="--turn: 1"></span>
+            <span class="petal" style="--turn: 2"></span>
+            <span class="petal" style="--turn: 3"></span>
+            <span class="petal" style="--turn: 4"></span>
+            <span class="petal" style="--turn: 5"></span>
+            <span class="petal" style="--turn: 6"></span>
+            <span class="petal" style="--turn: 7"></span>
+            <span class="ring"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const totalQuestions = 8;
+
+      // Each question has one correct answer and one wrong-answer detour.
+      const slides = {
+        start: {
+          question: 1,
+          kicker: "Kashyapi, a very official inquiry from me",
+          title: "I have a few questions for you.",
+          prompt:
+            "Answer carefully. The examiner is biased, emotional, and already smiling.",
+          answers: [
+            { label: "Yes, I am ready", target: "why-wedding", style: "primary" },
+            { label: "No, I have better things to do", target: "wrong-start", style: "quiet" },
+          ],
+        },
+        "wrong-start": {
+          question: 1,
+          kicker: "A small audit of priorities",
+          title: "Is that so?",
+          prompt:
+            "And what would that be? Doing your 7-step skincare routine and still whining about your melia?",
+          answers: [{ label: "Yes, I am ready", target: "why-wedding", style: "primary" }],
+        },
+        "why-wedding": {
+          question: 2,
+          kicker: "Good. Now I am getting nosy.",
+          title: "Why did you go ahead with this wedding?",
+          prompt:
+            "I mean, really. What made you look at me and think, yes, I choose this man and all his chaos?",
+          answers: [
+            {
+              label: "Because I love you, Yuvaraj. Duh!",
+              target: "choose-each-other",
+              style: "primary",
+            },
+            { label: "Because the food looked promising", target: "wrong-food", style: "secondary" },
+          ],
+        },
+        "wrong-food": {
+          question: 2,
+          kicker: "A suspiciously practical answer",
+          title: "So I am competing with catering now?",
+          prompt:
+            "I respect snacks deeply, but I was hoping for a slightly more romantic performance here.",
+          answers: [
+            {
+              label: "Because I love you, Yuvaraj. Duh!",
+              target: "choose-each-other",
+              style: "primary",
+            },
+          ],
+        },
+        "choose-each-other": {
+          question: 3,
+          kicker: "Now we get to the daily stuff",
+          title: "What do I want us to choose on the regular days?",
+          prompt:
+            "Not just the big, photo-worthy days. The sleepy mornings, tired evenings, and everything in between.",
+          answers: [
+            { label: "Each other, again and again", target: "home", style: "primary" },
+            {
+              label: "The side of the bed closest to the charger",
+              target: "wrong-charger",
+              style: "secondary",
+            },
+          ],
+        },
+        "wrong-charger": {
+          question: 3,
+          kicker: "A powerful argument, technically",
+          title: "The charger does have influence.",
+          prompt:
+            "Still, marriage may require us to be braver than battery percentage.",
+          answers: [
+            { label: "Each other, again and again", target: "home", style: "primary" },
+          ],
+        },
+        home: {
+          question: 4,
+          kicker: "This one matters to me",
+          title: "What kind of home do I want with you?",
+          prompt:
+            "Not the Instagram kind. The real kind. A place where our best and most tired selves both belong.",
+          answers: [
+            {
+              label: "A warm home full of laughter, honesty, and us",
+              target: "hard-days",
+              style: "primary",
+            },
+            {
+              label: "A spotless showroom where no pillow moves",
+              target: "wrong-showroom",
+              style: "secondary",
+            },
+          ],
+        },
+        "wrong-showroom": {
+          question: 4,
+          kicker: "An ambitious design proposal",
+          title: "Cute theory.",
+          prompt:
+            "Unfortunately, I intend to live there, snack there, and occasionally disturb the pillow democracy.",
+          answers: [
+            {
+              label: "A warm home full of laughter, honesty, and us",
+              target: "hard-days",
+              style: "primary",
+            },
+          ],
+        },
+        "hard-days": {
+          question: 5,
+          kicker: "For the days that ask more of us",
+          title: "When life gets heavy, what should we do?",
+          prompt:
+            "When plans change, days get long, and one of us needs a little more gentleness than usual.",
+          answers: [
+            { label: "Hold hands and face it together", target: "ordinary-days", style: "primary" },
+            {
+              label: "Pretend we are both fine and become dramatic",
+              target: "wrong-dramatic",
+              style: "secondary",
+            },
+          ],
+        },
+        "wrong-dramatic": {
+          question: 5,
+          kicker: "A tempting cinema plot",
+          title: "Three minutes, maximum.",
+          prompt:
+            "Then I would want your hand, your voice, and the truth. That is the version of us I trust.",
+          answers: [
+            { label: "Hold hands and face it together", target: "ordinary-days", style: "primary" },
+          ],
+        },
+        "ordinary-days": {
+          question: 6,
+          kicker: "The quiet dream underneath everything",
+          title: "What am I most excited to build with you?",
+          prompt:
+            "Not only trips, parties, and milestones. I mean the soft life that happens between the big moments.",
+          answers: [
+            {
+              label: "A lifetime of tiny, beautiful ordinary days",
+              target: "promise",
+              style: "primary",
+            },
+            {
+              label: "A shared calendar with aggressive reminders",
+              target: "wrong-calendar",
+              style: "secondary",
+            },
+          ],
+        },
+        "wrong-calendar": {
+          question: 6,
+          kicker: "Calendars will have their moment",
+          title: "But not this moment.",
+          prompt:
+            "I am asking for the softer thing hiding behind all the plans: mornings, meals, errands, laughter, and coming home to you.",
+          answers: [
+            {
+              label: "A lifetime of tiny, beautiful ordinary days",
+              target: "promise",
+              style: "primary",
+            },
+          ],
+        },
+        promise: {
+          question: 7,
+          kicker: "Here is the promise I am trying to make",
+          title: "What am I promising you?",
+          prompt:
+            "Not that I will be perfect. I will not be. But I want to be steady, honest, and yours.",
+          answers: [
+            {
+              label: "To love me, choose me, and keep showing up",
+              target: "final-question",
+              style: "primary",
+            },
+            {
+              label: "To always know what I want for dinner",
+              target: "wrong-dinner",
+              style: "secondary",
+            },
+          ],
+        },
+        "wrong-dinner": {
+          question: 7,
+          kicker: "That is beyond current human technology",
+          title: "Even I have limits.",
+          prompt:
+            "But loving you through indecision, hunger, and the sacred phrase 'anything is fine'? I can absolutely do that.",
+          answers: [
+            {
+              label: "To love me, choose me, and keep showing up",
+              target: "final-question",
+              style: "primary",
+            },
+          ],
+        },
+        "final-question": {
+          question: 8,
+          final: true,
+          kicker: "The only question I really came here to ask",
+          title: "Will you marry me?",
+          prompt:
+            "Kashyapi, I want the jokes, the quiet mornings, the hard days, the celebrations, the tiny routines, and the whole beautiful life with you. Will you build it with me?",
+          answers: [
+            {
+              label: "Yes, Yuvaraj. A thousand times yes.",
+              target: "yes",
+              style: "primary",
+            },
+            {
+              label: "Can I think about it after my skincare?",
+              target: "wrong-final",
+              style: "secondary",
+            },
+          ],
+        },
+        "wrong-final": {
+          question: 8,
+          final: true,
+          kicker: "A final administrative objection",
+          title: "I admire the commitment to skincare.",
+          prompt:
+            "But this question has been waiting in my heart longer than any serum needs to settle.",
+          answers: [
+            {
+              label: "Yes, Yuvaraj. A thousand times yes.",
+              target: "yes",
+              style: "primary",
+            },
+          ],
+        },
+        yes: {
+          question: 8,
+          final: true,
+          kicker: "And now I am going to be impossible to live with, in the best way",
+          title: "You said yes.",
+          prompt:
+            "I love you, Kashyapi. I cannot wait to marry you, grow with you, and come home to you for the rest of my life.",
+          signature: "Forever yours, Yuvaraj",
+          answers: [{ label: "Play it again", target: "start", style: "quiet" }],
+        },
+      };
+
+      const card = document.querySelector("#proposal-card");
+      const progress = document.querySelector("#progress");
+      const meterFill = document.querySelector("#meter-fill");
+      const kicker = document.querySelector("#kicker");
+      const title = document.querySelector("#title");
+      const prompt = document.querySelector("#prompt");
+      const actions = document.querySelector("#actions");
+      const signature = document.querySelector("#signature");
+      let currentSlideId = "";
+
+      function renderSlide(id, updateHash = true) {
+        const slide = slides[id] || slides.start;
+        const slideId = slides[id] ? id : "start";
+        const questionNumber = slide.question || 1;
+
+        currentSlideId = slideId;
+        progress.textContent = `Question ${questionNumber} of ${totalQuestions}`;
+        meterFill.style.setProperty("--progress", questionNumber / totalQuestions);
+        kicker.textContent = slide.kicker;
+        title.textContent = slide.title;
+        prompt.textContent = slide.prompt;
+        card.dataset.final = slide.final ? "true" : "false";
+
+        signature.hidden = !slide.signature;
+        signature.textContent = slide.signature || "";
+
+        actions.replaceChildren();
+        slide.answers.forEach((answer) => {
+          const button = document.createElement("button");
+          button.className = answer.style;
+          button.type = "button";
+          button.textContent = answer.label;
+          button.addEventListener("click", () => renderSlide(answer.target));
+          actions.append(button);
+        });
+
+        // The hash makes every step shareable while keeping the app fully static.
+        if (updateHash && location.hash !== `#${slideId}`) {
+          history.replaceState(null, "", `#${slideId}`);
+        }
+
+        card.classList.remove("is-entering");
+        void card.offsetWidth;
+        card.classList.add("is-entering");
+        card.addEventListener("animationend", () => card.classList.remove("is-entering"), {
+          once: true,
+        });
+        card.focus({ preventScroll: true });
+      }
+
+      window.addEventListener("hashchange", () => {
+        const requestedSlide = location.hash.replace("#", "");
+
+        if (requestedSlide !== currentSlideId) {
+          renderSlide(requestedSlide, false);
+        }
+      });
+
+      const initialSlide = location.hash.replace("#", "");
+      renderSlide(slides[initialSlide] ? initialSlide : "start");
+    </script>
+  </body>
+</html>
